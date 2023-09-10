@@ -8,8 +8,7 @@ the programming model while minimizing CPU migration overhead.
 **Taro is just about to start!** If you would like to report a bug or are having difficulty using Taro, please open a [github issue](https://github.com/dian-lun-lin/taro/issues). We are also happy to review and take [code contributions](https://github.com/dian-lun-lin/taro/pulls).
 
 ## Why Taro
-The key design goal of Taro is the ability to enable multitasking within a heterogeneous task graph. Take the following task graph as an example:
-
+The key contribution of Taro is the ability to enable multitasking within a heterogeneous task graph. Take the following task graph as an example:
 
 This task graph contains task B, which incorporates a CPU operation (Bc) and a GPU operation (Bg). 
 In existing task graph programming systems, they typically assume an _**atomic execution**_ per heterogeneous
@@ -19,7 +18,9 @@ Without multitasking, when the CPU thread executes B and finishes Bc, it will bl
 C++ Coroutine can solve this problem by allowing suspension and resumption of a function from its running thread. However, implementing coroutines correctly and efficiently requires a deep understanding of the underlying mechanisms and language rules.
 
 ### That's where Taro comes into play!
-In Taro, we introduce a novel programming model to enable multitasking through an expressive graph description language. we also design an efficient work-stealing algorithm to avoid unnecessary context switches and cache misses. See [Getting Started]() for more details.
+In Taro, we allow you to easily enable multitasking within a task graph. We also design a coroutine-aware work-stealing algorithm to schedule your multitasking task graph. Check [Getting Started]() to write your first Taro program!
+
+On top of that, one of our design goals is to ensure Taro's scalability and adaptability, making it easier to extend support to different computing architectures in the future. We currently support CUDA for heterogeneous computing. You are very welcome to see [how to extend]() and take [code contributions](https://github.com/dian-lun-lin/taro/pulls).
 
 ## License
 Taro is licensed with the [MIT License](https://github.com/taskflow/taskflow/blob/master/LICENSE). You are completely free to re-distribute your work derived from Taro.
