@@ -1,4 +1,4 @@
-# Basic Usage
+# Write Your First Taro Program
 ```cpp
 #include <taro.hpp>
 #include <taro/scheduler/cuda.hpp>
