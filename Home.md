@@ -22,4 +22,4 @@ In Taro, we allow you to easily enable multitasking within a task graph. We also
 On top of that, one of our design goals is to ensure Taro's scalability and adaptability, making it easier to extend support to different computing architectures in the future. We currently support CUDA for heterogeneous computing. You are very welcome to see [how to extend]() and take [code contributions](https://github.com/dian-lun-lin/taro/pulls).
 
 ## License
-Taro is licensed with the [MIT License](https://github.com/taskflow/taskflow/blob/master/LICENSE). You are completely free to re-distribute your work derived from Taro.
+Taro is licensed with the MIT License. You are completely free to re-distribute your work derived from Taro.
