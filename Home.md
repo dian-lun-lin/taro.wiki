@@ -4,7 +4,7 @@ the programming model while minimizing CPU migration overhead.
 - [Getting Started](https://github.com/dian-lun-lin/taro/wiki/Getting-Started)
 - [Documentation]()
 
-**Taro is just about to start!** If you would like to report a bug or are having difficulty using Taro, please open a [github issue](https://github.com/dian-lun-lin/taro/issues). We are also happy to review and take [code contributions](https://github.com/dian-lun-lin/taro/pulls).
+**Taro is just about to start!** We are still working on documentation. If you would like to report a bug or are having difficulty using Taro, please open a [github issue](https://github.com/dian-lun-lin/taro/issues). We are also happy to review and take [code contributions](https://github.com/dian-lun-lin/taro/pulls).
 
 ## Why Taro
 The key contribution of Taro is the ability to enable multitasking within a heterogeneous task graph. Take the following task graph as an example:
