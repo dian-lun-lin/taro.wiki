@@ -1,4 +1,5 @@
-### Introduction                                                                                                                                                                                
+### Introduction
+* [Home](https://github.com/dian-lun-lin/taro/wiki)                                                                                                                                                                                
 * [Getting Started](https://github.com/dian-lun-lin/taro/wiki/Getting-Started)
 
 ***
