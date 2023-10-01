@@ -8,6 +8,7 @@ the programming model while minimizing CPU migration overhead.
 
 ## Why Taro
 The key contribution of Taro is the ability to enable multitasking within a heterogeneous task graph. Take the following task graph as an example:
+
 ![Taro](https://github.com/dian-lun-lin/taro/blob/main/docs/idea.png)
 
 This task graph contains task B, which incorporates a CPU operation (Bc) and a GPU operation (Bg). 
