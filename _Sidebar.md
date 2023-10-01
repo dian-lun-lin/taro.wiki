@@ -3,12 +3,6 @@
 
 ***
 
-### Installation
-
-* [How to Build Taro](http://docs.hhvm.com/hhvm/installation/build)
-
-***
-
 ### Documentation
 * [Taro Basics]()
 * [CUDA Scheduler]()
