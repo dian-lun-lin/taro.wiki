@@ -1,5 +1,5 @@
 ### Introduction                                                                                                                                                                                
-* [Getting Started](http://docs.hhvm.com/hhvm/getting-started/getting-started)
+* [Getting Started](https://github.com/dian-lun-lin/taro/wiki/Getting-Started)
 
 ***
 
