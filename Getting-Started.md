@@ -73,6 +73,7 @@ int main() {
 ```
 
 Taro is a header-only library. To compile the program, clone the Taro project include the taro.hpp.
+To compile the code, you need CUDA v12+ and C++20 for C++ Coroutine support.
 ```
 ~$ git clone https://github.com/dian-lun-lin/taro.git  
 ~$ cd taro
