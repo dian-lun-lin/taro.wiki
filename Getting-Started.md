@@ -1,5 +1,43 @@
 # Write Your First Taro Program
-Here we use CUDA as an example. We offer three methods for offloading GPU operations: **_suspend_polling, suspend_callback, and wait._**
+```cpp
+#include <taro.hpp>
+#include <iostream>
+int main() {
+  taro::Taro taro{4}; // number of threads
+  auto task_a = taro.emplace([](){
+    std::cout << "task a\n";
+  });
+  auto task_b = taro.emplace([](){
+    std::cout << "task b\n";
+  });
+  auto task_c = taro.emplace([](){
+    std::cout << "task c\n";
+  });
+  auto task_d = taro.emplace([](){
+    std::cout << "task d\n";
+  });
+
+  // dependency
+  // A -> C
+  // B -> C
+  // C -> D
+  task_a.precede(task_c);
+  task_b.precede(task_c);
+  task_c.precede(task_d);
+  
+  taro.schedule();
+  taro.wait();
+}
+```
+Taro is a header-only library. To compile the program, clone the Taro project include the taro.hpp.
+```
+~$ git clone https://github.com/dian-lun-lin/taro.git  
+~$ cd taro
+~/taro$ g++ -std=c++20 examples/simple.cpp -I. -O2 -o simple
+~/taro$ ./simple
+```
+
+However, this does not showcase the power of Taro. The true powerfulness of Taro is that **Taro enables multitasking within a task graph**. Here we use CUDA as an example. We offer three methods for offloading GPU operations: **_suspend_polling, suspend_callback, and wait._**
 ```cpp
 #include <taro.hpp>
 #include <taro/scheduler/cuda.hpp>
@@ -71,13 +109,12 @@ int main() {
 }
 
 ```
-
-Taro is a header-only library. To compile the program, clone the Taro project include the taro.hpp.
 To compile the code, you need CUDA v12+ and C++20 for C++ Coroutine support.
 ```
 ~$ git clone https://github.com/dian-lun-lin/taro.git  
 ~$ cd taro
 ~/taro$ nvcc -std=c++20 examples/simple.cu -I. -O2 -o simple
+~/taro$ ./simple
 ```
 # Build Taro unittests
 ```
