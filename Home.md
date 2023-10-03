@@ -7,12 +7,12 @@ the programming model while minimizing CPU migration overhead.
 **Taro is just about to start!** We are still working on documentation. If you would like to report a bug or are having difficulty using Taro, please open a [github issue](https://github.com/dian-lun-lin/taro/issues). We are also happy to review and take [code contributions](https://github.com/dian-lun-lin/taro/pulls).
 
 ## Why Taro
-The key contribution of Taro is the ability to enable multitasking within a heterogeneous task graph. Take the following task graph as an example:
+The key contribution of Taro is the ability to enable multitasking within a task graph. Take the following task graph as an example:
 
 ![Taro](https://github.com/dian-lun-lin/taro/blob/main/docs/idea.png)
 
 This task graph contains task B, which incorporates a CPU operation (Bc) and a GPU operation (Bg). 
-In existing task graph programming systems, they typically assume an _**atomic execution**_ per heterogeneous
+Most task graph programming systems assume an _**atomic execution**_ per heterogeneous
 task and do not anticipate _**multitasking**_ that can bring significant yet largely untapped performance benefits. 
 Without multitasking, when the CPU thread executes B and finishes Bc, it will block until the GPU completes Bg, as shown in (b).
 
