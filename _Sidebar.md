@@ -6,8 +6,10 @@
 
 ### Documentation
 * [Taro Basics]()
-* [CUDA Scheduler]()
-* [Pipeline Scheduler]()
+* [Event]()
+* [Semaphore]()
+* [CUDA]()
+* [Pipeline]()
 * [How to extend]()
 * [FAQ | FAQ]()
 * [License | License]()
