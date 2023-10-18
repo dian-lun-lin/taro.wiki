@@ -37,14 +37,14 @@ Taro is a header-only library. To compile the program, clone the Taro project in
 ~/taro$ ./simple
 ```
 
-However, this does not showcase the power of Taro. The true powerfulness of Taro is that **Taro enables multitasking within a task graph**. Here we use CUDA as an example. We offer three methods for offloading GPU operations: **_suspend_polling, suspend_callback, and wait._**
+However, this does not showcase the power of Taro. The true powerfulness of Taro is that **Taro enables multitasking within a task graph**. Here we use CUDA as an example. We offer three methods for offloading GPU operations: **_until_polling, until_callback, and wait._**
 ```cpp
 #include <taro.hpp>
-#include <taro/scheduler/cuda.hpp>
+#include <taro/await/cuda.hpp>
 
 int main() {
   taro::Taro taro{4}; // number of threads
-  auto cuda = taro.cuda_scheduler(4); // number of cuda streams
+  auto cuda = taro.cuda_await(4); // number of cuda streams
   int* d_a, *d_b, *d_c;
   std::vector<int> h_c;
   size_t N{100};
@@ -53,7 +53,7 @@ int main() {
   auto task_a = taro.emplace([&cuda, d_a, N]() -> taro::Coro {
     std::vector<int> h_a(N * N);
     std::iota(h_a.begin(), h_a.end(), 0);
-    co_await cuda.suspend_polling([&d_a, &h_a, N](cudaStream_t stream) {  // polling method
+    co_await cuda.until_polling([&d_a, &h_a, N](cudaStream_t stream) {  // polling method
       cudaMallocAsync((void**)&d_a, N * N * sizeof(int), stream);
       cudaMemcpyAsync(d_a, h_a.data(), N * N * sizeof(int), cudaMemcpyHostToDevice, stream);
     });
@@ -64,7 +64,7 @@ int main() {
   auto task_b = taro.emplace([&cuda, d_b, N]() -> taro::Coro {
     std::vector<int> h_b(N * N);
     std::iota(h_b.begin(), h_b.end(), 0);
-    co_await cuda.suspend_polling([&d_b, &h_b, N](cudaStream_t stream) {  // polling method  
+    co_await cuda.until_polling([&d_b, &h_b, N](cudaStream_t stream) {  // polling method  
       cudaMallocAsync((void**)&d_b, N * N * sizeof(int), stream);
       cudaMemcpyAsync(d_b, h_b.data(), N * N * sizeof(int), cudaMemcpyHostToDevice, stream);
     });
@@ -77,7 +77,7 @@ int main() {
     dim3 dim_grid((N - 1) / BLOCK_SIZE + 1, (N - 1) / BLOCK_SIZE + 1, 1);
     dim3 dim_block(BLOCK_SIZE, BLOCK_SIZE, 1);
     h_c.resize(N * N);
-    co_await cuda.suspend_callback([=, &d_c, &h_c](cudaStream_t stream) { // callback method   
+    co_await cuda.until_callback([=, &d_c, &h_c](cudaStream_t stream) { // callback method   
       cudaMallocAsync((void**)&d_c, N * N * sizeof(int), stream);
       cudaMemcpyAsync(h_c.data(), d_c, N * N * sizeof(int), cudaMemcpyDeviceToHost, stream);
     });
