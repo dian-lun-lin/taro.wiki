@@ -2,7 +2,6 @@ Taro is an open-source heterogeneous task graph programming system using C++ Cor
 the programming model while minimizing CPU migration overhead.
 
 - [Getting Started](https://github.com/dian-lun-lin/taro/wiki/Getting-Started)
-- [Documentation]()
 
 **Taro is just about to start!** We are still working on documentation. If you would like to report a bug or are having difficulty using Taro, please open a [github issue](https://github.com/dian-lun-lin/taro/issues). We are also happy to review and take [code contributions](https://github.com/dian-lun-lin/taro/pulls).
 
