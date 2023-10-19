@@ -37,7 +37,56 @@ Taro is a header-only library. To compile the program, clone the Taro project in
 ~/taro$ ./simple
 ```
 
-However, this does not showcase the power of Taro. The true powerfulness of Taro is that **Taro enables multitasking within a task graph**. Here we use CUDA as an example. We offer three methods for offloading GPU operations: **_until_polling, until_callback, and wait._**
+However, this does not showcase the power of Taro. The true powerfulness of Taro is that **Taro enables multitasking within a task graph**. In the following, we use semaphores and CUDA as examples. 
+
+### Semaphore
+ 
+
+```cpp
+#include <taro.hpp>
+#include <taro/await/semaphore.hpp>
+#include <vector>
+#include <algorithm>
+
+
+void simple(size_t num_threads, size_t num_semaphores) {
+  taro::Taro taro{num_threads};
+  auto semaphores = taro.semaphore_await<1>(num_semaphores);
+
+  std::vector<int> ans(num_semaphores, 0);
+
+  for(size_t i = 0; i < num_semaphores; ++i) {
+    taro.emplace([&, i]() -> taro::Coro {
+      co_await semaphores.acquire(i);
+      ans[i]++;
+      semaphores.release(i);
+    });
+
+    taro.emplace([&, i]() -> taro::Coro {
+      co_await semaphores.acquire(i);
+      ans[i]--;
+      semaphores.release(i);
+    });
+  }
+  taro.schedule();
+  taro.wait();
+
+}
+```
+
+Traditionally,
+a CPU thread that fails to acquire a semaphore must block until other threads release the semaphore.
+However, in Taro, we enable the CPU thread to multitask and switch to other available tasks instead of blocking. To compile the code, you need C++20 for C++ Coroutine support.
+
+```
+~$ git clone https://github.com/dian-lun-lin/taro.git  
+~$ cd taro
+~/taro$ g++ -std=c++20 examples/semaphore.cpp -I. -O2 -o semaphore
+~/taro$ ./semaphore
+```
+### CUDA 
+Taro incorporates CUDA's asynchronous model with C++ Coroutine. We offer three methods to offload GPU operations: **_until_polling, until_callback, and wait._**
+
 ```cpp
 #include <taro.hpp>
 #include <taro/await/cuda.hpp>
@@ -107,8 +156,10 @@ int main() {
   
   return 0;
 }
-
 ```
+After a CPU thread offloads GPU operations using until_callback or until_polling,
+it will multitask to other available tasks.
+
 To compile the code, you need CUDA v12+ and C++20 for C++ Coroutine support.
 ```
 ~$ git clone https://github.com/dian-lun-lin/taro.git  
@@ -116,6 +167,7 @@ To compile the code, you need CUDA v12+ and C++20 for C++ Coroutine support.
 ~/taro$ nvcc -std=c++20 examples/simple.cu -I. -O2 -o simple
 ~/taro$ ./simple
 ```
+
 # Build Taro unittests
 ```
 ~/$ cd taro/
