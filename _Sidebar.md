@@ -5,7 +5,7 @@
 ***
 
 ### Documentation
-* [Taro Basics]()
+* [Taro Basics](https://github.com/dian-lun-lin/taro/wiki/Basics)
 * [Event](https://github.com/dian-lun-lin/taro/wiki/Event)
 * [Semaphore](https://github.com/dian-lun-lin/taro/wiki/Semaphore)
 * [CUDA](https://github.com/dian-lun-lin/taro/wiki/CUDA)
