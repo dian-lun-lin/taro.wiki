@@ -50,7 +50,7 @@ int main() {
 
 ```
 
-To compiler, simply type:
+To compile, simply type:
 ```
 ~/taro$ clang++ -std=c++20 -fsycl -fsycl-targets=nvptx64-nvidia-cuda  -I. ./examples/sycl.cpp -o sycl
 ```
