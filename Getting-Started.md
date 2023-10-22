@@ -157,13 +157,3 @@ To compile the code, you need CUDA v12+ and C++20 for C++ Coroutine support.
 ~/taro$ nvcc -std=c++20 examples/simple.cu -I. -O2 -o simple
 ~/taro$ ./simple
 ```
-
-# Build Taro unittests
-```
-~/$ cd taro/
-~/taro$ mkdir build
-$ cd build 
-~/taro/build$ cmake ../
-$ make -j8
-$ make test
-```
