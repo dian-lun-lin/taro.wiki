@@ -11,6 +11,7 @@
 * [CUDA](https://github.com/dian-lun-lin/taro/wiki/CUDA)
 * [SYCL](https://github.com/dian-lun-lin/taro/wiki/SYCL)
 * [Pipeline](https://github.com/dian-lun-lin/taro/wiki/Pipeline)
+* [Unittest](https://github.com/dian-lun-lin/taro/wiki/Unittest)
 * [How to extend]()
 * [FAQ | FAQ]()
 * [License | License]()
