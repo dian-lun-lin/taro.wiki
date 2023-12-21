@@ -12,7 +12,7 @@
 * [SYCL](https://github.com/dian-lun-lin/taro/wiki/SYCL)
 * [Pipeline](https://github.com/dian-lun-lin/taro/wiki/Pipeline)
 * [Unittest](https://github.com/dian-lun-lin/taro/wiki/Unittest)
-* [How to extend]()
+* [How to extend](https://github.com/dian-lun-lin/taro/wiki/How-to-extend)
 * [FAQ | FAQ]()
 * [License | License]()
 
