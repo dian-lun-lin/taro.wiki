@@ -14,7 +14,7 @@
 * [Unittest](https://github.com/dian-lun-lin/taro/wiki/Unittest)
 * [How to extend](https://github.com/dian-lun-lin/taro/wiki/How-to-extend)
 * [FAQ | FAQ]()
-* [License | License](https://github.com/dian-lun-lin/taro/wiki/Lincense)
+* [License | License](https://github.com/dian-lun-lin/taro/wiki/License)
 
 ***
 
